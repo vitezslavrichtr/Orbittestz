@@ -1,0 +1,90 @@
+<title>Orbit — CS2 Arbitrage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="/static/styles.css" />
+
+<div class="app">
+  <!-- ── Header: logo + profil ─────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="logo" title="Orbit">
+      <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5468ff"/><stop offset="1" stop-color="#2f42e6"/>
+          </linearGradient>
+        </defs>
+        <path d="M24 2 43 13 43 35 24 46 5 35 5 13Z" fill="url(#lg)"/>
+        <path d="M24 13l3.1 6.6 7.2.9-5.3 5 1.4 7.1L24 35.9 17.6 39.6 19 32.5l-5.3-5 7.2-.9Z" fill="#0a0b0e"/>
+      </svg>
+    </div>
+    <button class="avatar" id="btnProfile" title="Účet">
+      <svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="8.5" r="4" fill="#8b909a"/><path d="M4 20c0-4 3.6-6.5 8-6.5S20 16 20 20Z" fill="#8b909a"/></svg>
+    </button>
+  </header>
+
+  <!-- ── Levá lišta nástrojů + power ───────────────────────────────── -->
+  <nav class="rail">
+    <div class="toolbar">
+      <button class="tool" id="btnSettings" title="Nastavení strategie">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 .1-2l2-1.5-2-3.4-2.3.9a7.6 7.6 0 0 0-1.7-1l-.3-2.5H10.8l-.3 2.5a7.6 7.6 0 0 0-1.7 1l-2.3-.9-2 3.4L6.5 11a7.5 7.5 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a7.6 7.6 0 0 0 1.7 1l.3 2.5h2.4l.3-2.5a7.6 7.6 0 0 0 1.7-1l2.3.9 2-3.4Zm-7.4 2a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
+      </button>
+      <button class="tool" id="btnArb" title="Příležitosti">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2 15 5 12 8 9 5Zm0 14 3 3-3 3-3-3ZM2 12l3-3 3 3-3 3Zm14 0 3-3 3 3-3 3Z"/></svg>
+      </button>
+      <button class="tool" id="btnInfo" title="O aplikaci">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2Zm0-8h-2V7h2Z"/></svg>
+      </button>
+    </div>
+    <button class="power" id="btnPower" title="Zastavit / reset">
+      <svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M11 3h2v9h-2z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" d="M7.5 6.5a7 7 0 1 0 9 0"/></svg>
+    </button>
+  </nav>
+
+  <!-- ── Střední sloupec: fronta příležitostí ──────────────────────── -->
+  <main class="main">
+    <div class="main-head">
+      <div>
+        <h1>Arbitrážní příležitosti</h1>
+        <p id="mainSub" class="muted">Stiskni <b>Start</b> a bot proskenuje trhy.</p>
+      </div>
+      <span class="mode-pill" id="modePill">DRY-RUN</span>
+    </div>
+    <div class="oplist" id="opList">
+      <!-- placeholder skeleton řádky (jako v návrhu UI) -->
+      <div class="op-skel"></div><div class="op-skel"></div>
+      <div class="op-skel"></div><div class="op-skel"></div>
+    </div>
+  </main>
+
+  <!-- ── Pravý sloupec: cenová karta + Start ───────────────────────── -->
+  <aside class="side">
+    <section class="quote">
+      <button class="ccy" id="ccyBtn">
+        <span id="ccyLabel">EUR</span>
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+      </button>
+      <div class="price" id="priceVal">0,00€</div>
+      <div class="change up" id="changeVal">+0,0%</div>
+      <canvas id="spark" class="spark" width="640" height="230"></canvas>
+      <div class="ranges" id="ranges">
+        <button data-r="1D" class="active">1D</button>
+        <button data-r="1W">1W</button>
+        <button data-r="1M">1M</button>
+        <button data-r="3M">3M</button>
+        <button data-r="1Y">1Y</button>
+        <button data-r="MAX">MAX</button>
+      </div>
+    </section>
+
+    <button class="start" id="btnStart">
+      <span class="start-label" id="startLabel">Start</span>
+      <span class="start-status" id="startStatus">Ready To Scan Markets</span>
+    </button>
+  </aside>
+</div>
+
+<!-- ── Modal (nastavení / info) ────────────────────────────────────── -->
+<div class="modal-back" id="modalBack" hidden>
+  <div class="modal" id="modal"></div>
+</div>
+
+<script src="/static/app.js"></script>

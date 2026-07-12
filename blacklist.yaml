@@ -1,0 +1,48 @@
+# ============================================================================
+#  Filtr č. 1 — pattern-based skiny, které NELZE spolehlivě ocenit z průměru.
+#  Reálná cena zásadně závisí na konkrétním pattern/float indexu → riziko
+#  špatného nákupu. Bot je vyřadí. Soubor je záměrně oddělený, ať jde snadno
+#  rozšiřovat bez zásahu do kódu.
+#
+#  Matchování je case-insensitive substring nad `market_hash_name`.
+# ============================================================================
+
+# --- Konkrétní finishe / skiny citlivé na pattern ---------------------------
+name_keywords:
+  - "Case Hardened"        # blue gem patterny
+  - "Fade"                 # % fade coverage rozhoduje o ceně
+  - "Marble Fade"          # fire & ice pattern
+  - "Doppler"              # fáze Ruby / Sapphire / Black Pearl (+ Gamma: Emerald)
+  - "Gamma Doppler"
+  - "Slaughter"
+  - "Freehand"
+  - "Autotronic"
+  - "Printstream"
+  - "Crimson Web"          # web pattern (scale/rotace webů)
+  - "Blaze"
+  - "Emerald"              # Gamma Doppler Emerald apod.
+  - "Sapphire"
+  - "Ruby"
+  - "Black Pearl"
+  - "Hyper Beast"          # silně layout-závislé
+  - "Fire Serpent"         # sběratelské, netržní ocenění
+  - "Dragon Lore"          # ultra-high value, ocenění mimo medián
+
+# --- Celé kategorie / substringy v exterieru (wear) -------------------------
+# Pozn.: Doppler/Gamma fáze bývají v názvu jako "(Phase 2)" apod.
+phase_markers:
+  - "Phase 1"
+  - "Phase 2"
+  - "Phase 3"
+  - "Phase 4"
+
+# --- Float pravidla ----------------------------------------------------------
+# Extrémně nízké/vysoké floaty výrazně mění vzhled/cenu i mimo výše uvedené.
+# Položku vyřaď, pokud známe float a padne pod/nad práh.
+float_rules:
+  reject_below: 0.0009     # near-perfect FN, sběratelská prémie mimo medián
+  reject_above: 0.90       # extrémní BS, také mimo běžné ocenění
+
+# --- Whitelist výjimky (přebijí name_keywords) ------------------------------
+# Např. levné Fade nože, kde je coverage jedno. Nech prázdné, pokud nechceš.
+whitelist_keywords: []

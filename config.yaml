@@ -1,0 +1,74 @@
+# ============================================================================
+#  Orbit — hlavní konfigurace (necitlivá). Klíče patří do .env, ne sem.
+#  Pydantic validuje tento soubor při startu (arbitrage_bot/config.py).
+# ============================================================================
+
+# --- Jádro strategie ---------------------------------------------------------
+strategy:
+  # Minimální ČISTÝ zisk po VŠECH poplatcích a rezervě, aby byla položka nákupem.
+  # 0.10 = 10 %. Hrubý rozdíl mezi trhy tak reálně bývá 15-20 %.
+  min_net_profit_pct: 0.10
+
+  # Rezerva na slippage (cenový posun mezi nákupem a prodejem) v procentních
+  # bodech čistého zisku. 0.025 = odečti navíc 2,5 % z marže.
+  slippage_reserve_pct: 0.025
+
+  # Jako prodejní cenu použij MEDIÁN realizovaných prodejů za toto okno (hodiny),
+  # ne nejnižší aktuální nabídku — realističtější odhad reálné prodejní ceny.
+  sales_median_window_hours: 48
+
+  # Ochrana proti chybným/starým datům: nekup dráž než tato cena (referenční měna).
+  max_price_per_item: 250.0
+
+  # Referenční měna, na kterou se vše převádí (ISO 4217).
+  reference_currency: "EUR"
+
+# --- Likviditní filtr (filtr č. 2) ------------------------------------------
+liquidity:
+  min_sales_24h: 5          # min. počet realizovaných prodejů za 24 h
+  min_active_listings: 20   # min. počet aktivních nabídek
+  min_sell_through_rate: 0.15  # prodáno/nabízeno za období (0.15 = 15 %)
+  volume_window_days: 7     # okno pro objemové metriky
+
+# --- Rozpočtové pojistky -----------------------------------------------------
+budget:
+  daily_cap: 500.0          # denní strop útraty (referenční měna)
+  weekly_cap: 2000.0        # týdenní strop
+  require_manual_confirm: true  # i při AUTO_BUY vyžaduj Ano/Ne notifikaci
+
+# --- Skenovací smyčka --------------------------------------------------------
+scan:
+  interval_minutes: 20      # jak často skenovat trhy (15-30 je rozumné)
+  watchlist_size: 60        # kolik top-likvidních položek sledovat na jeden cyklus
+  concurrency: 8            # max. paralelních HTTP požadavků
+
+# --- Aktivní trhy ------------------------------------------------------------
+# Nákup se pokusí jen na trzích s can_buy=true a platným klíčem.
+# "demo" generuje syntetická data — nech zapnuté pro běh bez API klíčů.
+markets:
+  demo:        { enabled: true,  can_buy: true  }
+  csfloat:     { enabled: false, can_buy: true  }
+  skinport:    { enabled: false, can_buy: false }   # Skinport: read API only
+  dmarket:     { enabled: false, can_buy: true  }
+  waxpeer:     { enabled: false, can_buy: true  }
+  marketcsgo:  { enabled: false, can_buy: true  }
+  steam:       { enabled: false, can_buy: false }   # POUZE reference, nikdy nákup
+  aggregator:  { enabled: false, can_buy: false }   # steamwebapi/pricempire, jen ceny
+
+# --- Poplatky na trh (fraction; buy_fee je fee při nákupu, sell_fee při prodeji)
+# Reálné hodnoty si ověř v aktuálním ceníku daného trhu.
+fees:
+  demo:       { buy_fee_pct: 0.00, sell_fee_pct: 0.05 }
+  csfloat:    { buy_fee_pct: 0.00, sell_fee_pct: 0.02 }
+  skinport:   { buy_fee_pct: 0.00, sell_fee_pct: 0.06 }
+  dmarket:    { buy_fee_pct: 0.00, sell_fee_pct: 0.06 }
+  waxpeer:    { buy_fee_pct: 0.00, sell_fee_pct: 0.02 }
+  marketcsgo: { buy_fee_pct: 0.00, sell_fee_pct: 0.02 }
+  steam:      { buy_fee_pct: 0.00, sell_fee_pct: 0.15 }
+  buff163:    { buy_fee_pct: 0.00, sell_fee_pct: 0.025 }
+
+# --- Cesty -------------------------------------------------------------------
+paths:
+  database: "data/orbit.sqlite"
+  blacklist: "blacklist.yaml"
+  csv_export: "exports/trades.csv"

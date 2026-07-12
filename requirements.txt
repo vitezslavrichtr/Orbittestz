@@ -1,0 +1,17 @@
+# --- Runtime ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27               # async HTTP client for market adapters
+pydantic>=2.6            # config + data model validation
+pydantic-settings>=2.2   # .env loading
+PyYAML>=6.0              # config.yaml + blacklist.yaml
+rich>=13.7               # pretty CLI output
+aiosqlite>=0.20          # async SQLite cache / logs
+
+# --- Optional notifications (import-guarded, safe to omit) ---
+# python-telegram-bot>=21
+# discord.py>=2.3
+
+# --- Dev / test ---
+pytest>=8.1
+pytest-asyncio>=0.23
